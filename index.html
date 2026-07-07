@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<!--
+==========================================================================================
+ChihabFennour — Creative Developer & Designer Portfolio
+Built with HTML, CSS, Tailwind, and Vanilla JavaScript
+==========================================================================================
+-->
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chihab Fennour — Creative Developer & Designer</title>
+  <meta name="description" content="Chihab Fennour — Web Development, Game Development, 3D Design, Mobile Apps, Logo Design & ASCII Art.">
+  
+  <!-- Favicon using personal photo -->
+  <link rel="icon" type="image/png" href="favicon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bg: '#08090b',
+            panel: '#111318',
+            line: '#22242b',
+            accent: '#c8ff3d',
+            accent2: '#7c5cff',
+            muted: '#9aa0ac'
+          },
+          fontFamily: {
+            display: ['"Space Grotesk"', 'sans-serif'],
+            body: ['"Inter"', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    * { cursor: none; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: #08090b;
+      color: #f2f3f5;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+    ::selection { background: #c8ff3d; color: #08090b; }
+
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #08090b; }
+    ::-webkit-scrollbar-thumb { background: #22242b; border-radius: 10px; }
+
+    /* Custom cursor */
+    #cursor-dot, #cursor-ring {
+      position: fixed;
+      top: 0; left: 0;
+      pointer-events: none;
+      border-radius: 50%;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+    }
+    #cursor-dot { width: 6px; height: 6px; background: #c8ff3d; transition: opacity .2s; }
+    #cursor-ring {
+      width: 34px; height: 34px;
+      border: 1px solid rgba(200,255,61,0.5);
+      transition: width .25s, height .25s, border-color .25s, background .25s;
+    }
+    #cursor-ring.grow { width: 64px; height: 64px; background: rgba(200,255,61,0.08); border-color: #c8ff3d; }
+    @media (hover: none) {
+      #cursor-dot, #cursor-ring { display: none; }
+      * { cursor: auto; }
+    }
+
+    /* Preloader */
+    #preloader {
+      position: fixed; inset: 0; z-index: 10000;
+      background: #08090b; display: flex; align-items: center; justify-content: center;
+      transition: opacity .6s ease, visibility .6s ease;
+    }
+    #preloader.hide { opacity: 0; visibility: hidden; }
+    .loader-text {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2rem, 8vw, 5rem);
+      font-weight: 700;
+      letter-spacing: -.03em;
+      color: #f2f3f5;
+      overflow: hidden;
+    }
+    .loader-text span { display: inline-block; animation: rise .7s cubic-bezier(.2,.8,.2,1) both; }
+
+    @keyframes rise {
+      from { transform: translateY(110%); }
+      to { transform: translateY(0); }
+    }
+
+    /* Reveal */
+    .reveal { opacity: 0; transform: translateY(40px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.8,.2,1); }
+    .reveal.in-view { opacity: 1; transform: translateY(0); }
+
+    .grad-text {
+      background: linear-gradient(90deg, #c8ff3d, #7c5cff 70%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .card-glow {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+    }
+    .card-glow::before {
+      content: '';
+      position: absolute; inset: -1px;
+      background: radial-gradient(400px circle at var(--x,50%) var(--y,50%), rgba(200,255,61,0.12), transparent 40%);
+      opacity: 0; transition: opacity .3s;
+      z-index: -1;
+    }
+    .card-glow:hover::before { opacity: 1; }
+
+    .role-word { transition: opacity .5s ease, transform .5s ease; }
+
+    .ascii-art {
+      font-family: monospace;
+      white-space: pre;
+      font-size: 8px;
+      line-height: 9px;
+      color: #c8ff3d;
+      opacity: .25;
+    }
+    @media (min-width: 768px){ .ascii-art{ font-size: 10px; line-height: 11px; } }
+
+    .nav-link { position: relative; }
+    .nav-link::after {
+      content: ''; position: absolute; left: 0; bottom: -4px; height: 1px; width: 0;
+      background: #c8ff3d; transition: width .3s ease;
+    }
+    .nav-link:hover::after { width: 100%; }
+
+    /* Modal */
+    #modal-overlay {
+      position: fixed; inset: 0; z-index: 200;
+      background: rgba(8,9,11,0.85); backdrop-filter: blur(6px);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none; transition: opacity .35s ease;
+      padding: 1rem;
+    }
+    #modal-overlay.active { opacity: 1; pointer-events: auto; }
+    #modal-box {
+      transform: translateY(30px) scale(.98);
+      transition: transform .35s cubic-bezier(.2,.8,.2,1);
+    }
+    #modal-overlay.active #modal-box { transform: translateY(0) scale(1); }
+
+    .filter-btn.active {
+      background: #c8ff3d; color: #08090b;
+    }
+
+    .glow-btn {
+      position: relative; overflow: hidden;
+    }
+    .glow-btn::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(120deg, transparent, rgba(255,255,255,.4), transparent);
+      transform: translateX(-120%);
+      transition: transform .6s ease;
+    }
+    .glow-btn:hover::after { transform: translateX(120%); }
+
+    input:focus, textarea:focus { outline: none; }
+
+    /* AI Assistant Styles */
+    #ai-chat-widget {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 1000;
+      font-family: 'Inter', sans-serif;
+    }
+    #ai-chat-btn {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: #c8ff3d;
+      color: #08090b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 20px rgba(200, 255, 61, 0.3);
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+    #ai-chat-btn:hover { transform: scale(1.1); }
+    #ai-chat-window {
+      position: absolute;
+      bottom: 80px;
+      right: 0;
+      width: 320px;
+      background: #111318;
+      border: 1px solid #22242b;
+      border-radius: 20px;
+      overflow: hidden;
+      display: none;
+      flex-direction: column;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+    }
+    #ai-chat-window.active { display: flex; }
+    .chat-header {
+      padding: 15px 20px;
+      background: #1a1d24;
+      border-bottom: 1px solid #22242b;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .chat-messages {
+      height: 300px;
+      padding: 15px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .message {
+      max-width: 85%;
+      padding: 10px 14px;
+      border-radius: 15px;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+    .message.ai { background: #22242b; color: #f2f3f5; align-self: flex-start; border-bottom-left-radius: 2px; }
+    .message.user { background: #c8ff3d; color: #08090b; align-self: flex-end; border-bottom-right-radius: 2px; }
+    .chat-input-area {
+      padding: 15px;
+      border-top: 1px solid #22242b;
+      display: flex;
+      gap: 10px;
+    }
+    .chat-input {
+      flex: 1;
+      background: #08090b;
+      border: 1px solid #22242b;
+      border-radius: 10px;
+      padding: 8px 12px;
+      color: white;
+      font-size: 14px;
+    }
+    .chat-send-btn {
+      background: #c8ff3d;
+      color: #08090b;
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .contact-icons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .contact-icon-btn {
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: opacity 0.2s;
+    }
+    .contact-icon-btn:hover { opacity: 0.8; }
+    .btn-whatsapp { background: #25D366; color: white; }
+    .btn-email { background: #ea4335; color: white; }
+    .btn-instagram { background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); color: white; }
+  </style>
+</head>
+<body class="bg-bg antialiased">
+
+  <!-- custom cursor -->
+  <div id="cursor-dot"></div>
+  <div id="cursor-ring"></div>
+  <div class="noise"></div>
+
+  <!-- preloader -->
+  <div id="preloader">
+    <div class="loader-text">
+      <span style="animation-delay:.05s">C</span><span style="animation-delay:.1s">H</span><span style="animation-delay:.15s">I</span><span style="animation-delay:.2s">H</span><span style="animation-delay:.25s">A</span><span style="animation-delay:.3s">B</span>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <header class="fixed top-0 inset-x-0 z-50 border-b border-line/60 backdrop-blur-md bg-bg/70">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 flex items-center justify-between h-16 sm:h-20">
+      <a href="#home" class="font-display font-bold text-lg tracking-tight">CHIHAB FENN<span class="grad-text">OUR</span></a>
+
+      <nav class="hidden md:flex items-center gap-8 text-sm text-muted font-medium">
+        <a href="#home" class="nav-link hover:text-white transition">Home</a>
+        <a href="#services" class="nav-link hover:text-white transition">Services</a>
+        <a href="#process" class="nav-link hover:text-white transition">Process</a>
+        <a href="#contact" class="nav-link hover:text-white transition">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="#contact" class="hidden sm:inline-flex glow-btn items-center gap-2 bg-accent text-bg text-sm font-semibold px-5 py-2.5 rounded-full hover:brightness-110 transition">
+          Let's Talk
+        </a>
+        <button id="menu-btn" class="md:hidden w-10 h-10 flex flex-col items-center justify-center gap-1.5 group">
+          <span class="block w-6 h-[1.5px] bg-white transition"></span>
+          <span class="block w-6 h-[1.5px] bg-white transition"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- mobile menu -->
+    <div id="mobile-menu" class="md:hidden hidden flex-col gap-1 px-5 pb-6 text-muted font-medium border-t border-line/60">
+      <a href="#home" class="mob-link py-3 border-b border-line/40">Home</a>
+      <a href="#services" class="mob-link py-3 border-b border-line/40">Services</a>
+      <a href="#process" class="mob-link py-3 border-b border-line/40">Process</a>
+      <a href="#contact" class="mob-link py-3">Contact</a>
+    </div>
+  </header>
+
+  <main class="relative z-10">
+
+    <!-- HERO -->
+    <section id="home" class="relative min-h-screen flex items-center pt-28 pb-16 overflow-hidden">
+      <div class="pointer-events-none absolute -top-32 -right-32 w-[36rem] h-[36rem] rounded-full bg-accent2/20 blur-[120px]"></div>
+      <div class="pointer-events-none absolute -bottom-32 -left-20 w-[28rem] h-[28rem] rounded-full bg-accent/10 blur-[120px]"></div>
+
+      <pre class="ascii-art hidden lg:block absolute right-8 top-32 select-none">
+   .-.
+  (o o)  chihabfenn
+  | O \
+   \   \
+    `~~~'
+      </pre>
+
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 w-full relative">
+        <p class="reveal in-view text-muted tracking-[0.3em] text-xs sm:text-sm mb-6 uppercase">Portfolio — 2025</p>
+
+        <h1 class="reveal in-view font-display font-bold leading-[0.95] text-[13vw] sm:text-[9vw] lg:text-[6.2rem] tracking-tight">
+          Hi, I'm <span class="grad-text">chihabfenn</span>
+        </h1>
+
+        <div class="reveal in-view mt-6 flex flex-wrap items-center gap-3 text-lg sm:text-2xl font-display text-muted">
+          <span>I build</span>
+          <span class="relative h-8 sm:h-9 overflow-hidden inline-flex items-center">
+            <span id="role-word" class="role-word text-white font-semibold">Websites</span>
+          </span>
+        </div>
+
+        <p class="reveal in-view mt-6 max-w-xl text-muted text-base sm:text-lg leading-relaxed">
+          A creative developer & designer crafting websites, games, 3D visuals, mobile apps,
+          brand logos, and experimental ASCII art — turning ideas into digital experiences.
+        </p>
+
+        <div class="reveal in-view mt-10 flex flex-wrap items-center gap-4">
+          <a href="#work" class="glow-btn bg-accent text-bg font-semibold px-7 py-3.5 rounded-full hover:brightness-110 transition text-sm">
+            View My Work
+          </a>
+          <a href="#contact" class="border border-line px-7 py-3.5 rounded-full text-sm font-medium hover:border-accent hover:text-accent transition">
+            Get In Touch
+          </a>
+        </div>
+
+        <div class="reveal in-view mt-16 flex items-center gap-6 text-muted">
+          <a href="mailto:chihabjack111@gmail.com" class="hover:text-accent transition text-sm">chihabjack111@gmail.com</a>
+          <span class="w-1 h-1 rounded-full bg-muted"></span>
+          <div class="flex gap-4">
+            <a href="https://wa.me/213797708491" target="_blank" class="hover:text-accent transition" aria-label="WhatsApp">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.67-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.076 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421-7.403h-.004a9.87 9.87 0 00-4.869 1.171c-1.493.821-2.771 1.98-3.7 3.402C2.508 10.558 2 12.294 2 14.09c0 1.761.357 3.51 1.05 5.115l-1.12 4.084a.896.896 0 001.126 1.029l4.141-1.33c1.52.572 3.21.904 4.98.904 5.522 0 10-4.477 10-10S16.554 4.5 11.032 4.5c-.472 0-.937.04-1.395.118m8.68 13.282c-1.634.934-3.577 1.473-5.285 1.473-1.668 0-3.287-.397-4.725-1.148l-.339-.194-3.521 1.128.99-3.6-.231-.368a9.87 9.87 0 011.51-5.26c.85-1.395 2.117-2.55 3.578-3.329 1.46-.778 3.075-1.19 4.738-1.19 5.522 0 10 4.477 10 10s-4.478 10-10 10z"/></svg>
+            </a>
+            <a href="mailto:chihabjack111@gmail.com" class="hover:text-accent transition" aria-label="Email">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            </a>
+            <a href="https://www.instagram.com/keeeuxt/" target="_blank" class="hover:text-accent transition" aria-label="Instagram">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="relative py-20 sm:py-32">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <p class="reveal text-muted tracking-[0.3em] text-xs sm:text-sm mb-4 uppercase">What I Can Do</p>
+        <h2 class="reveal font-display font-bold text-4xl sm:text-5xl lg:text-6xl tracking-tight mb-16">Services</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Web Dev -->
+          <div class="reveal card-glow border border-line rounded-2xl overflow-hidden bg-bg hover:border-accent/40 transition cursor-pointer group" onclick="openServiceById('web')">
+            <div class="h-48 overflow-hidden">
+              <img src="web_dev.jpg" alt="Website Development" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+            </div>
+            <div class="p-8">
+              <div class="w-12 h-12 rounded-xl bg-panel border border-line flex items-center justify-center text-accent mb-6 group-hover:bg-accent group-hover:text-bg transition">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 4v0"/></svg>
+              </div>
+              <h3 class="font-display font-bold text-xl mb-3">Website Development</h3>
+              <p class="text-muted text-sm leading-relaxed mb-6">Fast, responsive, modern websites built with clean code and pixel-perfect design.</p>
+              <div class="flex items-center gap-2 text-accent text-xs font-bold uppercase tracking-wider">
+                Explore Service
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </div>
+            </div>
+          </div>
+          <!-- Game Dev -->
+          <div class="reveal card-glow border border-line rounded-2xl overflow-hidden bg-bg hover:border-accent/40 transition cursor-pointer group" onclick="openServiceById('game')">
+            <div class="h-48 overflow-hidden">
+              <img src="game_dev.jpg" alt="Game Development" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+            </div>
+            <div class="p-8">
+              <div class="w-12 h-12 rounded-xl bg-panel border border-line flex items-center justify-center text-accent mb-6 group-hover:bg-accent group-hover:text-bg transition">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="7" width="10" height="20" rx="5"/><path d="M7 12h.01M9 12h.01M15 10.5v3M13.5 12h3"/></svg>
+              </div>
+              <h3 class="font-display font-bold text-xl mb-3">Game Development</h3>
+              <p class="text-muted text-sm leading-relaxed mb-6">2D & 3D games with engaging mechanics, tight controls, and polished visuals.</p>
+              <div class="flex items-center gap-2 text-accent text-xs font-bold uppercase tracking-wider">
+                Explore Service
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </div>
+            </div>
+          </div>
+          <!-- 3D Design -->
+          <div class="reveal card-glow border border-line rounded-2xl overflow-hidden bg-bg hover:border-accent/40 transition cursor-pointer group" onclick="openServiceById('3d')">
+            <div class="h-48 overflow-hidden">
+              <img src="3d_design.jpg" alt="3D Design" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+            </div>
+            <div class="p-8">
+              <div class="w-12 h-12 rounded-xl bg-panel border border-line flex items-center justify-center text-accent mb-6 group-hover:bg-accent group-hover:text-bg transition">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2 3 7v10l9 5 9-5V7l-9-5Z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg>
+              </div>
+              <h3 class="font-display font-bold text-xl mb-3">3D Design</h3>
+              <p class="text-muted text-sm leading-relaxed mb-6">Realistic and stylized 3D models, renders, and product visualizations.</p>
+              <div class="flex items-center gap-2 text-accent text-xs font-bold uppercase tracking-wider">
+                Explore Service
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </div>
+            </div>
+          </div>
+          <!-- Mobile App -->
+          <div class="reveal card-glow border border-line rounded-2xl overflow-hidden bg-bg hover:border-accent/40 transition cursor-pointer group" onclick="openServiceById('mobile')">
+            <div class="h-48 overflow-hidden">
+              <img src="mobile_app.jpg" alt="Mobile App" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+            </div>
+            <div class="p-8">
+              <div class="w-12 h-12 rounded-xl bg-panel border border-line flex items-center justify-center text-accent mb-6 group-hover:bg-accent group-hover:text-bg transition">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>
+              </div>
+              <h3 class="font-display font-bold text-xl mb-3">Mobile App</h3>
+              <p class="text-muted text-sm leading-relaxed mb-6">Cross-platform mobile apps with smooth UX and native-like performance.</p>
+              <div class="flex items-center gap-2 text-accent text-xs font-bold uppercase tracking-wider">
+                Explore Service
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </div>
+            </div>
+          </div>
+          <!-- Logo Design -->
+          <div class="reveal card-glow border border-line rounded-2xl overflow-hidden bg-bg hover:border-accent/40 transition cursor-pointer group" onclick="openServiceById('logo')">
+            <div class="h-48 overflow-hidden">
+              <img src="logo_design.jpg" alt="Logo Design" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+            </div>
+            <div class="p-8">
+              <div class="w-12 h-12 rounded-xl bg-panel border border-line flex items-center justify-center text-accent mb-6 group-hover:bg-accent group-hover:text-bg transition">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M9 12a3 3 0 1 1 6 0 3 3 0 0 1-6 0Z"/></svg>
+              </div>
+              <h3 class="font-display font-bold text-xl mb-3">Logo Design</h3>
+              <p class="text-muted text-sm leading-relaxed mb-6">Memorable, versatile brand marks that scale from favicon to billboard.</p>
+              <div class="flex items-center gap-2 text-accent text-xs font-bold uppercase tracking-wider">
+                Explore Service
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </div>
+            </div>
+          </div>
+          <!-- ASCII Art -->
+          <div class="reveal card-glow border border-line rounded-2xl overflow-hidden bg-bg hover:border-accent/40 transition cursor-pointer group" onclick="openServiceById('ascii')">
+            <div class="h-48 overflow-hidden">
+              <img src="ascii_art.jpg" alt="ASCII Art" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+            </div>
+            <div class="p-8">
+              <div class="w-12 h-12 rounded-xl bg-panel border border-line flex items-center justify-center text-accent mb-6 group-hover:bg-accent group-hover:text-bg transition">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4h16v16H4z"/><path d="M8 9h1M8 12h1M8 15h5M14 9h2M14 12h2"/></svg>
+              </div>
+              <h3 class="font-display font-bold text-xl mb-3">ASCII Art</h3>
+              <p class="text-muted text-sm leading-relaxed mb-6">Retro, text-based art and animations — nostalgic, unique, and fun.</p>
+              <div class="flex items-center gap-2 text-accent text-xs font-bold uppercase tracking-wider">
+                Explore Service
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section id="process" class="relative py-20 sm:py-32 bg-panel/30">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <p class="reveal text-muted tracking-[0.3em] text-xs sm:text-sm mb-4 uppercase">How I Work</p>
+        <h2 class="reveal font-display font-bold text-4xl sm:text-5xl lg:text-6xl tracking-tight mb-16">My Process</h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div class="reveal group">
+            <div class="text-accent font-display font-bold text-4xl mb-4 opacity-30 group-hover:opacity-100 transition">01</div>
+            <h3 class="font-display font-bold text-xl mb-3">Discovery</h3>
+            <p class="text-muted text-sm leading-relaxed">Scope the problem, deliverables, and timeline upfront.</p>
+          </div>
+          <div class="reveal group" style="transition-delay: 0.1s">
+            <div class="text-accent font-display font-bold text-4xl mb-4 opacity-30 group-hover:opacity-100 transition">02</div>
+            <h3 class="font-display font-bold text-xl mb-3">Architecture & Planning</h3>
+            <p class="text-muted text-sm leading-relaxed">Pick the stack, design the system, write the build plan.</p>
+          </div>
+          <div class="reveal group" style="transition-delay: 0.2s">
+            <div class="text-accent font-display font-bold text-4xl mb-4 opacity-30 group-hover:opacity-100 transition">03</div>
+            <h3 class="font-display font-bold text-xl mb-3">Build & Iterate</h3>
+            <p class="text-muted text-sm leading-relaxed">Regular updates on staging. Blockers flagged early.</p>
+          </div>
+          <div class="reveal group" style="transition-delay: 0.3s">
+            <div class="text-accent font-display font-bold text-4xl mb-4 opacity-30 group-hover:opacity-100 transition">04</div>
+            <h3 class="font-display font-bold text-xl mb-3">Deploy & Hand Off</h3>
+            <p class="text-muted text-sm leading-relaxed">Docker, CI/CD, monitoring, docs. Reachable post-launch.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="relative py-20 sm:py-32">
+      <div class="pointer-events-none absolute -top-32 -right-32 w-[36rem] h-[36rem] rounded-full bg-accent2/10 blur-[120px]"></div>
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 relative">
+        <p class="reveal text-muted tracking-[0.3em] text-xs sm:text-sm mb-4 uppercase">Get in Touch</p>
+        <h2 class="reveal font-display font-bold text-4xl sm:text-5xl lg:text-6xl tracking-tight mb-16">Let's Work Together</h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+          <a href="mailto:chihabjack111@gmail.com" class="reveal card-glow group border border-line rounded-2xl p-8 bg-bg hover:border-accent/60 transition cursor-pointer">
+            <div class="w-12 h-12 rounded-xl bg-panel border border-line flex items-center justify-center text-accent mb-4 group-hover:bg-accent group-hover:text-bg transition">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            </div>
+            <h3 class="font-display font-semibold text-xl mb-2">Email</h3>
+            <p class="text-muted text-sm">chihabjack111@gmail.com</p>
+          </a>
+          <a href="https://wa.me/213797708491" target="_blank" class="reveal card-glow group border border-line rounded-2xl p-8 bg-bg hover:border-accent/60 transition cursor-pointer">
+            <div class="w-12 h-12 rounded-xl bg-panel border border-line flex items-center justify-center text-accent mb-4 group-hover:bg-accent group-hover:text-bg transition">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.67-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.076 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421-7.403h-.004a9.87 9.87 0 00-4.869 1.171c-1.493.821-2.771 1.98-3.7 3.402C2.508 10.558 2 12.294 2 14.09c0 1.761.357 3.51 1.05 5.115l-1.12 4.084a.896.896 0 001.126 1.029l4.141-1.33c1.52.572 3.21.904 4.98.904 5.522 0 10-4.477 10-10S16.554 4.5 11.032 4.5c-.472 0-.937.04-1.395.118m8.68 13.282c-1.634.934-3.577 1.473-5.285 1.473-1.668 0-3.287-.397-4.725-1.148l-.339-.194-3.521 1.128.99-3.6-.231-.368a9.87 9.87 0 011.51-5.26c.85-1.395 2.117-2.55 3.578-3.329 1.46-.778 3.075-1.19 4.738-1.19 5.522 0 10 4.477 10 10s-4.478 10-10 10z"/></svg>
+            </div>
+            <h3 class="font-display font-semibold text-xl mb-2">WhatsApp</h3>
+            <p class="text-muted text-sm">+213 797 708 491</p>
+          </a>
+          <a href="https://www.instagram.com/keeeuxt/" target="_blank" class="reveal card-glow group border border-line rounded-2xl p-8 bg-bg hover:border-accent/60 transition cursor-pointer">
+            <div class="w-12 h-12 rounded-xl bg-panel border border-line flex items-center justify-center text-accent mb-4 group-hover:bg-accent group-hover:text-bg transition">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+            </div>
+            <h3 class="font-display font-semibold text-xl mb-2">Instagram</h3>
+            <p class="text-muted text-sm">@keeeuxt</p>
+          </a>
+        </div>
+
+        <div class="reveal max-w-2xl mx-auto">
+          <form id="contact-form" class="card-glow border border-line rounded-2xl p-8 bg-bg">
+            <div id="form-status" class="hidden mb-6 p-4 rounded-lg bg-accent/20 border border-accent text-accent text-sm">
+              ✓ Thank you! Your message has been sent.
+            </div>
+            <div class="mb-6">
+              <label for="name" class="block text-sm font-medium mb-2">Name</label>
+              <input type="text" id="name" name="name" class="w-full px-4 py-3 rounded-lg bg-panel border border-line text-white placeholder-muted focus:border-accent transition" placeholder="Your name" required>
+            </div>
+            <div class="mb-6">
+              <label for="email" class="block text-sm font-medium mb-2">Email</label>
+              <input type="email" id="email" name="email" class="w-full px-4 py-3 rounded-lg bg-panel border border-line text-white placeholder-muted focus:border-accent transition" placeholder="your@email.com" required>
+            </div>
+            <div class="mb-6">
+              <label for="message" class="block text-sm font-medium mb-2">Message</label>
+              <textarea id="message" name="message" rows="5" class="w-full px-4 py-3 rounded-lg bg-panel border border-line text-white placeholder-muted focus:border-accent transition resize-none" placeholder="Tell me about your project..." required></textarea>
+            </div>
+            <button type="submit" class="glow-btn w-full bg-accent text-bg font-semibold py-3 rounded-lg hover:brightness-110 transition">
+              Send Message
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- AI Assistant Widget -->
+  <div id="ai-chat-widget">
+    <div id="ai-chat-window">
+      <div class="chat-header">
+        <div class="flex items-center gap-2">
+          <div class="w-2 h-2 rounded-full bg-accent"></div>
+          <span class="text-sm font-bold text-white">AI Assistant</span>
+        </div>
+        <button id="close-chat" class="text-muted hover:text-white">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="chat-messages" id="chat-messages">
+        <div class="message ai">
+          Hello! I'm your AI assistant. How can I help you today?
+        </div>
+      </div>
+      <div class="chat-input-area">
+        <input type="text" id="chat-input" class="chat-input" placeholder="Type a message...">
+        <button id="send-chat" class="chat-send-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="ai-chat-btn">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="relative border-t border-line/60 py-12 text-center text-muted text-sm">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <p class="mb-4">© <span id="year">2025</span> Chihab Fennour. All rights reserved.</p>
+      
+      <!-- Contact Elements -->
+      <div class="flex justify-center gap-4 mb-6">
+        <a href="https://wa.me/213797708491" target="_blank" class="flex items-center gap-2 px-4 py-2 rounded-full bg-[#25D366]/10 border border-[#25D366]/20 text-[#25D366] hover:bg-[#25D366] hover:text-white transition">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.67-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.076 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421-7.403h-.004a9.87 9.87 0 00-4.869 1.171c-1.493.821-2.771 1.98-3.7 3.402C2.508 10.558 2 12.294 2 14.09c0 1.761.357 3.51 1.05 5.115l-1.12 4.084a.896.896 0 001.126 1.029l4.141-1.33c1.52.572 3.21.904 4.98.904 5.522 0 10-4.477 10-10S16.554 4.5 11.032 4.5c-.472 0-.937.04-1.395.118m8.68 13.282c-1.634.934-3.577 1.473-5.285 1.473-1.668 0-3.287-.397-4.725-1.148l-.339-.194-3.521 1.128.99-3.6-.231-.368a9.87 9.87 0 011.51-5.26c.85-1.395 2.117-2.55 3.578-3.329 1.46-.778 3.075-1.19 4.738-1.19 5.522 0 10 4.477 10 10s-4.478 10-10 10z"/></svg>
+          WhatsApp
+        </a>
+        <a href="mailto:chihabjack111@gmail.com" class="flex items-center gap-2 px-4 py-2 rounded-full bg-[#ea4335]/10 border border-[#ea4335]/20 text-[#ea4335] hover:bg-[#ea4335] hover:text-white transition">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          Gmail
+        </a>
+        <a href="https://www.instagram.com/keeeuxt/" target="_blank" class="flex items-center gap-2 px-4 py-2 rounded-full bg-[#E1306C]/10 border border-[#E1306C]/20 text-[#E1306C] hover:bg-[#E1306C] hover:text-white transition">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+          Instagram
+        </a>
+      </div>
+
+      <p>Crafted with ❤️ | <a href="mailto:chihabjack111@gmail.com" class="text-accent hover:text-white transition">Contact</a></p>
+    </div>
+    <button id="to-top" class="fixed bottom-8 left-8 w-10 h-10 rounded-full border border-line flex items-center justify-center text-accent hover:border-accent hover:bg-accent/10 transition opacity-0 pointer-events-none" aria-label="Back to top">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+    </button>
+  </footer>
+
+  <!-- Modal -->
+  <div id="modal-overlay">
+    <div id="modal-box" class="relative w-full max-w-2xl bg-panel border border-line rounded-2xl p-8 sm:p-10 max-h-[85vh] overflow-y-auto">
+      <button id="modal-close" class="absolute top-5 right-5 w-9 h-9 rounded-full border border-line flex items-center justify-center hover:border-accent hover:text-accent transition">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    /* Preloader */
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        const preloader = document.getElementById('preloader');
+        if (preloader) preloader.classList.add('hide');
+      }, 900);
+    });
+
+    /* Custom cursor */
+    const dot = document.getElementById('cursor-dot');
+    const ring = document.getElementById('cursor-ring');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+    window.addEventListener('mousemove', e => {
+      mx = e.clientX; my = e.clientY;
+      if (dot) {
+        dot.style.left = mx + 'px'; dot.style.top = my + 'px';
+      }
+    });
+    function animateRing(){
+      rx += (mx - rx) * 0.15;
+      ry += (my - ry) * 0.15;
+      if (ring) {
+        ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+      }
+      requestAnimationFrame(animateRing);
+    }
+    animateRing();
+    document.querySelectorAll('a, button, input, textarea, #ai-chat-btn, .chat-send-btn').forEach(el => {
+      el.addEventListener('mouseenter', () => ring && ring.classList.add('grow'));
+      el.addEventListener('mouseleave', () => ring && ring.classList.remove('grow'));
+    });
+
+    /* Mobile menu */
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (menuBtn && mobileMenu) {
+      menuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+        mobileMenu.classList.toggle('flex');
+      });
+    }
+    document.querySelectorAll('.mob-link').forEach(l => l.addEventListener('click', () => {
+      if (mobileMenu) {
+        mobileMenu.classList.add('hidden'); mobileMenu.classList.remove('flex');
+      }
+    }));
+
+    /* Reveal on scroll */
+    const revealEls = document.querySelectorAll('.reveal');
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(en => { if(en.isIntersecting) en.target.classList.add('in-view'); });
+    }, { threshold: 0.15 });
+    revealEls.forEach(el => obs.observe(el));
+
+    /* Rotating role words */
+    const roles = ['Websites', 'Games', '3D Worlds', 'Mobile Apps', 'Logos', 'ASCII Art'];
+    let ri = 0;
+    const roleEl = document.getElementById('role-word');
+    if (roleEl) {
+      setInterval(() => {
+        roleEl.style.opacity = 0; roleEl.style.transform = 'translateY(10px)';
+        setTimeout(() => {
+          ri = (ri + 1) % roles.length;
+          roleEl.textContent = roles[ri];
+          roleEl.style.opacity = 1; roleEl.style.transform = 'translateY(0)';
+        }, 250);
+      }, 2200);
+    }
+
+    /* AI Assistant Logic */
+    const chatBtn = document.getElementById('ai-chat-btn');
+    const chatWindow = document.getElementById('ai-chat-window');
+    const closeChat = document.getElementById('close-chat');
+    const chatInput = document.getElementById('chat-input');
+    const sendBtn = document.getElementById('send-chat');
+    const chatMessages = document.getElementById('chat-messages');
+    let chatStep = 0;
+
+    chatBtn.addEventListener('click', () => {
+      chatWindow.classList.toggle('active');
+    });
+
+    closeChat.addEventListener('click', () => {
+      chatWindow.classList.remove('active');
+    });
+
+    function addMessage(text, type) {
+      const msgDiv = document.createElement('div');
+      msgDiv.className = `message ${type}`;
+      msgDiv.innerHTML = text;
+      chatMessages.appendChild(msgDiv);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function handleSend() {
+      const text = chatInput.value.trim();
+      if (text === "") return;
+
+      addMessage(text, 'user');
+      chatInput.value = "";
+
+      setTimeout(() => {
+        if (chatStep === 0) {
+          addMessage("Hello! I'm your AI assistant. How can I help you today? Tell me what you need.", 'ai');
+          chatStep = 1;
+        } else {
+          const aiResponse = `
+            I understand. However, sorry, this service is currently unavailable. Please contact me on WhatsApp, Instagram or Email if you need anything.
+            <div class="contact-icons">
+              <a href="https://wa.me/213797708491" target="_blank" class="contact-icon-btn btn-whatsapp">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.67-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.076 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421-7.403h-.004a9.87 9.87 0 00-4.869 1.171c-1.493.821-2.771 1.98-3.7 3.402C2.508 10.558 2 12.294 2 14.09c0 1.761.357 3.51 1.05 5.115l-1.12 4.084a.896.896 0 001.126 1.029l4.141-1.33c1.52.572 3.21.904 4.98.904 5.522 0 10-4.477 10-10S16.554 4.5 11.032 4.5c-.472 0-.937.04-1.395.118m8.68 13.282c-1.634.934-3.577 1.473-5.285 1.473-1.668 0-3.287-.397-4.725-1.148l-.339-.194-3.521 1.128.99-3.6-.231-.368a9.87 9.87 0 011.51-5.26c.85-1.395 2.117-2.55 3.578-3.329 1.46-.778 3.075-1.19 4.738-1.19 5.522 0 10 4.477 10 10s-4.478 10-10 10z"/></svg>
+                WhatsApp
+              </a>
+              <a href="https://www.instagram.com/keeeuxt/" target="_blank" class="contact-icon-btn btn-instagram">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                Instagram
+              </a>
+              <a href="mailto:chihabjack111@gmail.com" class="contact-icon-btn btn-email">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                Gmail
+              </a>
+            </div>
+          `;
+          addMessage(aiResponse, 'ai');
+          chatStep = 0;
+        }
+      }, 800);
+    }
+
+    sendBtn.addEventListener('click', handleSend);
+    chatInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') handleSend();
+    });
+
+    /* Services Modal Logic */
+    const servicesData = {
+      'web': {
+        img: 'web_dev.jpg',
+        icon: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 4v0"/></svg>`,
+        title: 'Website Development',
+        details: `Full-stack websites and web apps built with modern frameworks — from marketing sites and portfolios to complex dashboards. I focus on performance, accessibility, SEO, and smooth micro-interactions that make every site feel premium.`,
+        tags: ['HTML/CSS/JS', 'React', 'Tailwind', 'Responsive', 'SEO']
+      },
+      'game': {
+        img: 'game_dev.jpg',
+        icon: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="7" width="10" height="20" rx="5"/><path d="M7 12h.01M9 12h.01M15 10.5v3M13.5 12h3"/></svg>`,
+        title: 'Game Development',
+        details: `From prototypes to complete playable builds, I design and develop 2D/3D games — covering mechanics, level design, UI/UX, and optimization for web, desktop and mobile platforms.`,
+        tags: ['Unity', 'Game Design', '2D/3D', 'Physics', 'UI/UX']
+      },
+      '3d': {
+        img: '3d_design.jpg',
+        icon: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2 3 7v10l9 5 9-5V7l-9-5Z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg>`,
+        title: '3D Design',
+        details: `I create 3D models, environments, and product visualizations — from concept and modeling to texturing, lighting, and final rendering for marketing, games, or web (WebGL/Three.js).`,
+        tags: ['Modeling', 'Rendering', 'Texturing', 'Three.js', 'Lighting']
+      },
+      'mobile': {
+        img: 'mobile_app.jpg',
+        icon: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>`,
+        title: 'Mobile App',
+        details: `I design and build mobile applications with clean UI, smooth animations, and reliable performance across iOS and Android — focused on usability and real user needs.`,
+        tags: ['Cross-platform', 'UI/UX', 'Prototyping', 'Performance']
+      },
+      'logo': {
+        img: 'logo_design.jpg',
+        icon: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M9 12a3 3 0 1 1 6 0 3 3 0 0 1-6 0Z"/></svg>`,
+        title: 'Logo Design',
+        details: `A logo is more than a mark — it's the seed of a brand. I design simple, timeless, and versatile logos with full brand guidelines: colors, typography, and usage rules.`,
+        tags: ['Branding', 'Vector', 'Identity', 'Guidelines']
+      },
+      'ascii': {
+        img: 'ascii_art.jpg',
+        icon: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4h16v16H4z"/><path d="M8 9h1M8 12h1M8 15h5M14 9h2M14 12h2"/></svg>`,
+        title: 'ASCII Art',
+        details: `A niche craft I love — turning images, logos, and animations into ASCII/text art. Perfect for terminal-style branding, retro websites, or unique digital keepsakes.`,
+        tags: ['Text Art', 'Retro', 'Terminal Style', 'Animation']
+      }
+    };
+
+    const modalOverlay = document.getElementById('modal-overlay');
+    const modalContent = document.getElementById('modal-content');
+    const modalClose = document.getElementById('modal-close');
+
+    function openModal(){ 
+      if (modalOverlay) {
+        modalOverlay.classList.add('active'); 
+        document.body.style.overflow='hidden'; 
+      }
+    }
+    function closeModal(){ 
+      if (modalOverlay) {
+        modalOverlay.classList.remove('active'); 
+        document.body.style.overflow=''; 
+      }
+    }
+    if (modalClose) modalClose.addEventListener('click', closeModal);
+    if (modalOverlay) {
+      modalOverlay.addEventListener('click', e => { if(e.target === modalOverlay) closeModal(); });
+    }
+    document.addEventListener('keydown', e => { if(e.key === 'Escape') closeModal(); });
+
+    function openServiceById(id){
+      const s = servicesData[id];
+      if (!s || !modalContent) return;
+      modalContent.innerHTML = `
+        <div class="h-48 -mt-8 -mx-8 sm:-mt-10 sm:-mx-10 mb-8 overflow-hidden rounded-t-2xl">
+          <img src="${s.img}" alt="${s.title}" class="w-full h-full object-cover">
+        </div>
+        <div class="w-12 h-12 rounded-xl bg-panel border border-line flex items-center justify-center text-accent mb-6">${s.icon}</div>
+        <p class="text-accent text-xs uppercase tracking-widest mb-2">Service Detail</p>
+        <h3 class="font-display font-bold text-2xl sm:text-3xl mb-4">${s.title}</h3>
+        <p class="text-muted leading-relaxed mb-6">${s.details}</p>
+        <div class="flex flex-wrap gap-2 mb-8">
+          ${s.tags.map(t=>`<span class="text-xs px-3 py-1.5 rounded-full border border-line text-muted">${t}</span>`).join('')}
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <a href="https://wa.me/213797708491?text=${encodeURIComponent('Hi Chihab, I am interested in your ' + s.title + ' service.')}" target="_blank" class="glow-btn inline-flex items-center gap-2 bg-[#25D366] text-white font-semibold px-6 py-3 rounded-full hover:brightness-110 transition text-sm">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.67-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.076 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421-7.403h-.004a9.87 9.87 0 00-4.869 1.171c-1.493.821-2.771 1.98-3.7 3.402C2.508 10.558 2 12.294 2 14.09c0 1.761.357 3.51 1.05 5.115l-1.12 4.084a.896.896 0 001.126 1.029l4.141-1.33c1.52.572 3.21.904 4.98.904 5.522 0 10-4.477 10-10S16.554 4.5 11.032 4.5c-.472 0-.937.04-1.395.118m8.68 13.282c-1.634.934-3.577 1.473-5.285 1.473-1.668 0-3.287-.397-4.725-1.148l-.339-.194-3.521 1.128.99-3.6-.231-.368a9.87 9.87 0 011.51-5.26c.85-1.395 2.117-2.55 3.578-3.329 1.46-.778 3.075-1.19 4.738-1.19 5.522 0 10 4.477 10 10s-4.478 10-10 10z"/></svg>
+            WhatsApp Request
+          </a>
+          <a href="mailto:chihabjack111@gmail.com?subject=${encodeURIComponent(s.title+' Inquiry')}" class="glow-btn inline-flex items-center gap-2 border border-line text-white font-semibold px-6 py-3 rounded-full hover:border-accent hover:text-accent transition text-sm">
+            Email Inquiry
+          </a>
+        </div>
+      `;
+      openModal();
+    }
+
+    /* Contact form logic */
+    const contactForm = document.getElementById('contact-form');
+    if (contactForm) {
+      contactForm.addEventListener('submit', function(e){
+        e.preventDefault();
+        const inputs = this.querySelectorAll('input, textarea');
+        const name = inputs[0].value;
+        const email = inputs[1].value;
+        const message = inputs[2].value;
+        const subject = encodeURIComponent('Portfolio Inquiry from ' + name);
+        const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
+        window.location.href = `mailto:chihabjack111@gmail.com?subject=${subject}&body=${body}`;
+        const status = document.getElementById('form-status');
+        if (status) status.classList.remove('hidden');
+        this.reset();
+      });
+    }
+
+    /* Back to top */
+    const toTop = document.getElementById('to-top');
+    window.addEventListener('scroll', () => {
+      if (toTop) {
+        if (window.scrollY > 500) { toTop.style.opacity = 1; toTop.style.pointerEvents='auto'; }
+        else { toTop.style.opacity = 0; toTop.style.pointerEvents='none'; }
+      }
+    });
+    if (toTop) {
+      toTop.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+    }
+
+    /* card glow tracking */
+    document.addEventListener('mousemove', (e) => {
+      document.querySelectorAll('.card-glow').forEach(card => {
+        const r = card.getBoundingClientRect();
+        if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) {
+          card.style.setProperty('--x', (e.clientX - r.left) + 'px');
+          card.style.setProperty('--y', (e.clientY - r.top) + 'px');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
