@@ -304,6 +304,7 @@ Built with HTML, CSS, Tailwind, and Vanilla JavaScript
 
       <nav class="hidden md:flex items-center gap-8 text-sm text-muted font-medium">
         <a href="#home" class="nav-link hover:text-white transition">Home</a>
+        <a href="#work" class="nav-link hover:text-white transition">Work</a>
         <a href="#services" class="nav-link hover:text-white transition">Services</a>
         <a href="#process" class="nav-link hover:text-white transition">Process</a>
         <a href="#contact" class="nav-link hover:text-white transition">Contact</a>
@@ -323,6 +324,7 @@ Built with HTML, CSS, Tailwind, and Vanilla JavaScript
     <!-- mobile menu -->
     <div id="mobile-menu" class="md:hidden hidden flex-col gap-1 px-5 pb-6 text-muted font-medium border-t border-line/60">
       <a href="#home" class="mob-link py-3 border-b border-line/40">Home</a>
+      <a href="#work" class="mob-link py-3 border-b border-line/40">Work</a>
       <a href="#services" class="mob-link py-3 border-b border-line/40">Services</a>
       <a href="#process" class="mob-link py-3 border-b border-line/40">Process</a>
       <a href="#contact" class="mob-link py-3">Contact</a>
@@ -495,6 +497,170 @@ Built with HTML, CSS, Tailwind, and Vanilla JavaScript
               <div class="flex items-center gap-2 text-accent text-xs font-bold uppercase tracking-wider">
                 Explore Service
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MY WORK -->
+    <section id="work" class="relative py-20 sm:py-32">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <p class="reveal text-muted tracking-[0.3em] text-xs sm:text-sm mb-4 uppercase">Portfolio</p>
+        <h2 class="reveal font-display font-bold text-4xl sm:text-5xl lg:text-6xl tracking-tight mb-20">My Work</h2>
+        
+        <!-- Project 1: ORIS Dental Studio -->
+        <div class="reveal mb-24">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <!-- Image -->
+            <div class="order-2 lg:order-1">
+              <div class="relative rounded-2xl overflow-hidden border border-line/40 bg-panel/30 p-4 card-glow group hover:border-accent/40 transition">
+                <div class="absolute inset-0 bg-gradient-to-br from-accent/5 to-transparent opacity-0 group-hover:opacity-100 transition"></div>
+                <div class="relative bg-bg rounded-lg overflow-hidden border border-line/60">
+                  <!-- Browser Frame -->
+                  <div class="bg-panel/80 border-b border-line/60 px-4 py-3 flex items-center gap-2">
+                    <div class="flex gap-2">
+                      <div class="w-2.5 h-2.5 rounded-full bg-accent/40"></div>
+                      <div class="w-2.5 h-2.5 rounded-full bg-accent/40"></div>
+                      <div class="w-2.5 h-2.5 rounded-full bg-accent/40"></div>
+                    </div>
+                    <span class="text-xs text-muted ml-2">orisdentalstudio.vercel.app</span>
+                  </div>
+                  <img src="assets/oris.webp" alt="ORIS Dental Studio" class="w-full h-auto block">
+                </div>
+              </div>
+            </div>
+            
+            <!-- Content -->
+            <div class="order-1 lg:order-2">
+              <div class="mb-4">
+                <span class="text-xs text-accent tracking-[0.2em] font-semibold uppercase">01 Healthcare SaaS • 2025</span>
+              </div>
+              <h3 class="font-display font-bold text-3xl sm:text-4xl mb-4 group-hover:text-accent transition">ORIS Dental Studio</h3>
+              <p class="text-muted text-base leading-relaxed mb-6">
+                عيادة أسنان فاخرة متخصصة في تقديم خدمات طب الأسنان الراقية مع التركيز على الدقة الهندسية والراحة والنتائج الاستثنائية. تجمع بين التكنولوجيا المتقدمة والحرفية العالية لتقديم تجربة طب أسنان لا تُنسى.
+              </p>
+              <div class="mb-6 p-4 rounded-lg bg-panel/50 border border-line/40">
+                <div class="flex items-start gap-3">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-accent flex-shrink-0 mt-0.5"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>
+                  <span class="text-sm text-muted">منصة متكاملة لإدارة المرضى والمواعيد والسجلات الطبية</span>
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-2 mb-8">
+                <span class="text-xs px-4 py-2 rounded-full bg-accent/10 text-accent border border-accent/30 font-medium">Next.js</span>
+                <span class="text-xs px-4 py-2 rounded-full bg-accent/10 text-accent border border-accent/30 font-medium">Tailwind CSS</span>
+                <span class="text-xs px-4 py-2 rounded-full bg-accent/10 text-accent border border-accent/30 font-medium">Responsive Design</span>
+              </div>
+              <div class="flex flex-wrap gap-3">
+                <a href="https://orisdentalstudio.vercel.app/" target="_blank" class="inline-flex items-center gap-2 text-accent font-medium hover:gap-3 transition group/link">
+                  <span>Live Demo</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 2: Maison Étoile -->
+        <div class="reveal mb-24">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <!-- Image -->
+            <div class="order-2 lg:order-2">
+              <div class="relative rounded-2xl overflow-hidden border border-line/40 bg-panel/30 p-4 card-glow group hover:border-accent/40 transition">
+                <div class="absolute inset-0 bg-gradient-to-br from-accent/5 to-transparent opacity-0 group-hover:opacity-100 transition"></div>
+                <div class="relative bg-bg rounded-lg overflow-hidden border border-line/60">
+                  <!-- Browser Frame -->
+                  <div class="bg-panel/80 border-b border-line/60 px-4 py-3 flex items-center gap-2">
+                    <div class="flex gap-2">
+                      <div class="w-2.5 h-2.5 rounded-full bg-accent/40"></div>
+                      <div class="w-2.5 h-2.5 rounded-full bg-accent/40"></div>
+                      <div class="w-2.5 h-2.5 rounded-full bg-accent/40"></div>
+                    </div>
+                    <span class="text-xs text-muted ml-2">maisontoile.vercel.app</span>
+                  </div>
+                  <img src="assets/maison.png" alt="Maison Étoile" class="w-full h-auto block">
+                </div>
+              </div>
+            </div>
+            
+            <!-- Content -->
+            <div class="order-1 lg:order-1">
+              <div class="mb-4">
+                <span class="text-xs text-accent tracking-[0.2em] font-semibold uppercase">02 Hospitality • 2024</span>
+              </div>
+              <h3 class="font-display font-bold text-3xl sm:text-4xl mb-4 group-hover:text-accent transition">Maison Étoile</h3>
+              <p class="text-muted text-base leading-relaxed mb-6">
+                مطعم فرنسي فاخر متخصص في تجربة طعام راقية وهادئة. يركز على الطعام الموسمي والحرفية الفرنسية الكلاسيكية مع خدمة احترافية وقائمة نبيذ عالية الجودة تضم أكثر من 740 مرجع.
+              </p>
+              <div class="mb-6 p-4 rounded-lg bg-panel/50 border border-line/40">
+                <div class="flex items-start gap-3">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-accent flex-shrink-0 mt-0.5"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>
+                  <span class="text-sm text-muted">تجربة طعام خاصة مع غرف طعام منفصلة وخدمة مخصصة</span>
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-2 mb-8">
+                <span class="text-xs px-4 py-2 rounded-full bg-accent/10 text-accent border border-accent/30 font-medium">Fine Dining</span>
+                <span class="text-xs px-4 py-2 rounded-full bg-accent/10 text-accent border border-accent/30 font-medium">Luxury Design</span>
+                <span class="text-xs px-4 py-2 rounded-full bg-accent/10 text-accent border border-accent/30 font-medium">Experience</span>
+              </div>
+              <div class="flex flex-wrap gap-3">
+                <a href="https://maisontoile.vercel.app/" target="_blank" class="inline-flex items-center gap-2 text-accent font-medium hover:gap-3 transition group/link">
+                  <span>Live Demo</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 3: AUREX Motors -->
+        <div class="reveal">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <!-- Image -->
+            <div class="order-2 lg:order-1">
+              <div class="relative rounded-2xl overflow-hidden border border-line/40 bg-panel/30 p-4 card-glow group hover:border-accent/40 transition">
+                <div class="absolute inset-0 bg-gradient-to-br from-accent/5 to-transparent opacity-0 group-hover:opacity-100 transition"></div>
+                <div class="relative bg-bg rounded-lg overflow-hidden border border-line/60">
+                  <!-- Browser Frame -->
+                  <div class="bg-panel/80 border-b border-line/60 px-4 py-3 flex items-center gap-2">
+                    <div class="flex gap-2">
+                      <div class="w-2.5 h-2.5 rounded-full bg-accent/40"></div>
+                      <div class="w-2.5 h-2.5 rounded-full bg-accent/40"></div>
+                      <div class="w-2.5 h-2.5 rounded-full bg-accent/40"></div>
+                    </div>
+                    <span class="text-xs text-muted ml-2">aurex-motors.arcada.app</span>
+                  </div>
+                  <img src="assets/aurex.webp" alt="AUREX Motors" class="w-full h-auto block">
+                </div>
+              </div>
+            </div>
+            
+            <!-- Content -->
+            <div class="order-1 lg:order-2">
+              <div class="mb-4">
+                <span class="text-xs text-accent tracking-[0.2em] font-semibold uppercase">03 Automotive SaaS • 2025</span>
+              </div>
+              <h3 class="font-display font-bold text-3xl sm:text-4xl mb-4 group-hover:text-accent transition">AUREX Motors</h3>
+              <p class="text-muted text-base leading-relaxed mb-6">
+                شركة ألمانية متخصصة في تصنيع السيارات الفاخرة عالية الأداء. تركز على الدقة الهندسية والتصميم الفني والحرفية العالية. تقدم سيارات مثل Velara S1 مع تقنيات متقدمة وخيارات تمويل مرنة.
+              </p>
+              <div class="mb-6 p-4 rounded-lg bg-panel/50 border border-line/40">
+                <div class="flex items-start gap-3">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-accent flex-shrink-0 mt-0.5"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>
+                  <span class="text-sm text-muted">محرك Twin-Turbo V6 بقوة 480 حصان مع تقنيات السلامة النشطة</span>
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-2 mb-8">
+                <span class="text-xs px-4 py-2 rounded-full bg-accent/10 text-accent border border-accent/30 font-medium">Automotive</span>
+                <span class="text-xs px-4 py-2 rounded-full bg-accent/10 text-accent border border-accent/30 font-medium">Luxury</span>
+                <span class="text-xs px-4 py-2 rounded-full bg-accent/10 text-accent border border-accent/30 font-medium">Performance</span>
+              </div>
+              <div class="flex flex-wrap gap-3">
+                <a href="https://aurex-motors-6b8p.arcada.app" target="_blank" class="inline-flex items-center gap-2 text-accent font-medium hover:gap-3 transition group/link">
+                  <span>Live Demo</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                </a>
               </div>
             </div>
           </div>
